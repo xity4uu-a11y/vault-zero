@@ -1,0 +1,27 @@
+{
+  "id": "kubernetes-sealed-export",
+  "name": "Kubernetes SealedSecret Pipeline Bridge",
+  "version": "1.0.0",
+  "description": "Streams environment secrets from RAM through kubectl dry-run and kubeseal without materializing unencrypted Secret YAML manifests on disk.",
+  "category": "orchestration",
+  "author": "vault-zero-community",
+  "command": "vault-zero",
+  "args_template": [
+    "run",
+    "--env",
+    "{{env}}",
+    "--redact-output",
+    "--",
+    "kubeseal",
+    "--format",
+    "yaml"
+  ],
+  "hooks": ["export"],
+  "permissions": ["read-secrets", "export-sealed"],
+  "example_usage": "vault-zero run --env prod --redact-output -- kubeseal --format yaml",
+  "config_defaults": {
+    "env": "prod",
+    "namespace": "default",
+    "output_format": "yaml"
+  }
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none" role="img" aria-label="Vault Zero — Zero-Knowledge Local Developer Secret Manager">
+  <rect width="1200" height="340" rx="16" fill="#111113"/>
+  <rect x="1" y="1" width="1198" height="338" rx="15" stroke="#27272C" stroke-width="1.5"/>
+
+  <!-- Subtle architectural hairline grid -->
+  <g stroke="#1C1C21" stroke-width="1">
+    <line x1="0" y1="85" x2="1200" y2="85"/>
+    <line x1="0" y1="170" x2="1200" y2="170"/>
+    <line x1="0" y1="255" x2="1200" y2="255"/>
+    <line x1="300" y1="0" x2="300" y2="340"/>
+    <line x1="600" y1="0" x2="600" y2="340"/>
+    <line x1="900" y1="0" x2="900" y2="340"/>
+  </g>
+
+  <!-- Minimalist geometric shield + lock mark -->
+  <g transform="translate(76, 86)">
+    <rect width="116" height="116" rx="26" fill="#18181D" stroke="#2F2F37" stroke-width="1.5"/>
+    <path d="M58 24L88 36V58C88 77.6 75.4 94 58 99C40.6 94 28 77.6 28 58V36L58 24Z" stroke="#F5F5F7" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="45" y="54" width="26" height="20" rx="4" stroke="#F5F5F7" stroke-width="3.5"/>
+    <path d="M51 54V47C51 43.134 54.134 40 58 40C61.866 40 65 43.134 65 47V54" stroke="#F5F5F7" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="58" cy="64" r="2.2" fill="#F5F5F7"/>
+  </g>
+
+  <!-- Brand title & tagline -->
+  <text x="224" y="132" fill="#F5F5F7" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.6">vault-zero</text>
+  <text x="224" y="172" fill="#A1A1AA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" font-weight="400">Zero-knowledge developer secret manager. Single binary. Zero cloud tax.</text>
+
+  <!-- Spec pills -->
+  <g font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="13" font-weight="500">
+    <rect x="224" y="206" width="198" height="34" rx="8" fill="#18181D" stroke="#2F2F37"/>
+    <text x="242" y="228" fill="#E4E4E7">Argon2id + AES-256-GCM</text>
+
+    <rect x="434" y="206" width="166" height="34" rx="8" fill="#18181D" stroke="#2F2F37"/>
+    <text x="452" y="228" fill="#E4E4E7">Zero .env on Disk</text>
+
+    <rect x="612" y="206" width="146" height="34" rx="8" fill="#102418" stroke="#1E462F"/>
+    <text x="630" y="228" fill="#6EE7A8">$0 / user / mo</text>
+
+    <rect x="770" y="206" width="154" height="34" rx="8" fill="#18181D" stroke="#2F2F37"/>
+    <text x="788" y="228" fill="#E4E4E7">CGO_ENABLED=0</text>
+  </g>
+
+  <!-- Right side version & envelope card -->
+  <g transform="translate(946, 86)">
+    <rect width="184" height="168" rx="12" fill="#141417" stroke="#27272C"/>
+    <text x="18" y="30" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.8">ENVELOPE SPEC</text>
+    <line x1="18" y1="42" x2="166" y2="42" stroke="#27272C"/>
+    <text x="18" y="68" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">format   .vz v1</text>
+    <text x="18" y="92" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">kdf      argon2id</text>
+    <text x="18" y="116" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="12">cipher   aes-gcm</text>
+    <text x="18" y="140" fill="#6EE7A8" font-family="JetBrains Mono, monospace" font-size="12">aad      verified</text>
+  </g>
+</svg>

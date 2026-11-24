@@ -1,0 +1,27 @@
+{
+  "id": "docker-compose-env-bridge",
+  "name": "Docker Compose Ephemeral Env Bridge",
+  "version": "1.0.0",
+  "description": "Launches Docker Compose stacks with vault-zero injecting environment secrets directly into container process environments without creating plaintext .env files.",
+  "category": "container",
+  "author": "vault-zero-community",
+  "command": "vault-zero",
+  "args_template": [
+    "run",
+    "--env",
+    "{{env}}",
+    "--redact-output",
+    "--",
+    "docker",
+    "compose",
+    "up"
+  ],
+  "hooks": ["pre-run"],
+  "permissions": ["read-secrets", "inject-env"],
+  "example_usage": "vault-zero run --env staging --redact-output -- docker compose up -d",
+  "config_defaults": {
+    "env": "staging",
+    "compose_file": "docker-compose.yml",
+    "redact_output": true
+  }
+}

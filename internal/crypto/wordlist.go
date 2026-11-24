@@ -1,0 +1,38 @@
+package crypto
+
+// passphraseWordlist contains exactly 256 distinct, easy-to-type English words
+// (8.0 bits of entropy per word when sampled uniformly from CSPRNG).
+var passphraseWordlist = []string{
+	"acorn", "adobe", "agate", "alder", "alloy", "amber", "anchor", "anise",
+	"anvil", "apron", "arbor", "arch", "ardor", "arena", "argon", "arrow",
+	"aspen", "atlas", "attic", "audio", "augur", "azure", "badge", "baker",
+	"balsa", "banjo", "barge", "baron", "basil", "basin", "batch", "bayou",
+	"beach", "beech", "bench", "berry", "beryl", "bevel", "birch", "bison",
+	"blade", "blank", "blaze", "bluff", "board", "boast", "bobby", "bonus",
+	"booth", "boron", "bound", "bower", "boxer", "brace", "braid", "brake",
+	"brand", "brass", "brave", "bread", "briar", "brick", "bride", "brief",
+	"brine", "brisk", "broad", "brook", "broom", "brush", "build", "bulge",
+	"cabin", "cable", "cacao", "cache", "cadet", "cairn", "camel", "canal",
+	"candy", "canoe", "caper", "cargo", "carob", "carol", "carry", "carve",
+	"cedar", "cello", "chafe", "chain", "chair", "chalk", "champ", "chant",
+	"chard", "charm", "chart", "chase", "check", "cheek", "cheer", "chess",
+	"chest", "chime", "chino", "chirp", "chord", "cider", "cigar", "cinch",
+	"civic", "clamp", "clang", "clasp", "clean", "clear", "cleft", "clerk",
+	"cliff", "climb", "clink", "cloak", "clock", "clone", "close", "cloth",
+	"cloud", "clove", "clown", "coach", "coast", "cobra", "cocoa", "comet",
+	"coral", "corps", "couch", "court", "cover", "craft", "crane", "crate",
+	"crave", "creek", "crest", "crisp", "crook", "cross", "crowd", "crown",
+	"crude", "crumb", "crush", "crust", "cubic", "cumin", "curio", "curve",
+	"cycle", "cypress", "daisy", "dance", "datum", "daunt", "decal", "delta",
+	"denim", "depot", "depth", "derby", "diner", "dingo", "diode", "diver",
+	"dodge", "donor", "dowel", "draft", "drain", "drake", "drape", "drawl",
+	"dream", "dress", "drift", "drill", "drink", "drive", "droit", "drone",
+	"drove", "druid", "dryer", "ducat", "dunce", "dunes", "dusky", "dusty",
+	"dwarf", "dwell", "eagle", "early", "earth", "easel", "ebony", "edict",
+	"egret", "elder", "elect", "elfin", "elite", "elude", "ember", "emcee",
+	"enact", "endow", "entry", "envoy", "epoch", "equal", "equip", "ergot",
+	"essay", "ether", "ethic", "evade", "event", "every", "evoke", "exact",
+	"exalt", "excel", "exert", "exile", "exist", "expel", "extol", "extra",
+	"fable", "facet", "faint", "fairy", "faith", "farce", "feast", "femur",
+	"fence", "ferry", "fetch", "fever", "fiber", "field", "fiery", "fifth",
+}

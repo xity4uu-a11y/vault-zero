@@ -1,0 +1,40 @@
+{
+  "name": "create-vault-zero",
+  "version": "1.0.0",
+  "description": "Zero-knowledge local developer secret manager launcher (Argon2id + AES-256-GCM). Zero cloud lock-in, zero per-seat pricing.",
+  "type": "module",
+  "license": "MIT",
+  "author": "xity4uu-a11y",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xity4uu-a11y/vault-zero.git"
+  },
+  "bin": {
+    "create-vault-zero": "./bin/create-vault-zero.mjs"
+  },
+  "files": [
+    "bin/create-vault-zero.mjs",
+    "plugins/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "validate:plugins": "node scripts/validate-plugins.mjs",
+    "ui:dev": "npm --prefix ui run dev",
+    "ui:typecheck": "npm --prefix ui run typecheck",
+    "ui:build": "npm --prefix ui run build"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "secrets",
+    "secret-manager",
+    "argon2id",
+    "aes-256-gcm",
+    "zero-knowledge",
+    "dotenv",
+    "cli",
+    "security"
+  ]
+}

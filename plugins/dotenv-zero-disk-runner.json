@@ -1,0 +1,25 @@
+{
+  "id": "dotenv-zero-disk-runner",
+  "name": "Zero-Disk Dotenv Runner",
+  "version": "1.0.0",
+  "description": "Injects decrypted vault environment variables strictly into child process memory with automatic stdout/stderr secret redaction and zero .env files written to disk.",
+  "category": "runtime",
+  "author": "vault-zero-community",
+  "command": "vault-zero",
+  "args_template": [
+    "run",
+    "--env",
+    "{{env}}",
+    "--redact-output",
+    "--",
+    "{{command}}"
+  ],
+  "hooks": ["pre-run", "post-run"],
+  "permissions": ["read-secrets", "inject-env"],
+  "example_usage": "vault-zero run --env dev --redact-output -- npm run dev",
+  "config_defaults": {
+    "env": "dev",
+    "redact_output": true,
+    "fail_on_missing_vault": true
+  }
+}

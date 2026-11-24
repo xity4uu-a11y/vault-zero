@@ -1,0 +1,23 @@
+{
+  "id": "git-precommit-leak-guard",
+  "name": "Git Pre-Commit Plaintext Leak Guard",
+  "version": "1.0.0",
+  "description": "Verifies staged Git changes before commit to block accidental tracking of plaintext .env files or raw secret values stored inside the active .vz vault.",
+  "category": "git-security",
+  "author": "vault-zero-community",
+  "command": "vault-zero",
+  "args_template": [
+    "export-template",
+    "--env",
+    "{{env}}",
+    "--out",
+    ".env.example"
+  ],
+  "hooks": ["pre-commit"],
+  "permissions": ["read-metadata", "scan-staged"],
+  "example_usage": "vault-zero export-template --env dev --out .env.example",
+  "config_defaults": {
+    "block_plaintext_dotenv": true,
+    "sync_template_file": ".env.example"
+  }
+}

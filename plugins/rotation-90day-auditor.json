@@ -1,0 +1,23 @@
+{
+  "id": "rotation-90day-auditor",
+  "name": "90-Day Secret Rotation & Entropy Auditor",
+  "version": "1.0.0",
+  "description": "Evaluates local vault hygiene for weak entropy, cross-environment credential reuse, and secrets older than 90 days, outputting structured JSON for CI gates.",
+  "category": "compliance",
+  "author": "vault-zero-community",
+  "command": "vault-zero",
+  "args_template": [
+    "audit",
+    "--json",
+    "--vault",
+    "{{vault_path}}"
+  ],
+  "hooks": ["audit"],
+  "permissions": ["read-metadata", "audit-report"],
+  "example_usage": "vault-zero audit --json --vault project.vz",
+  "config_defaults": {
+    "max_rotation_days": 90,
+    "min_score_threshold": 80,
+    "output_format": "json"
+  }
+}

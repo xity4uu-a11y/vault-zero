@@ -1,0 +1,49 @@
+# Compiled binaries and release artifacts
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+
+# Encrypted vault files and local secrets
+*.vz
+*.vz.tmp*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Node & UI build outputs
+node_modules/
+ui/node_modules/
+ui/dist/
+.vite/
+
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/binaries/
+src-tauri/gen/
+
+# Databases & caches
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+__pycache__/
+.pytest_cache/
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

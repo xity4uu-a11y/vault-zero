@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/capability/2",
+  "identifier": "default",
+  "description": "Default capability for Vault Zero desktop window and loopback daemon sidecar",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "shell:allow-spawn",
+      "allow": [
+        {
+          "name": "binaries/vault-zero",
+          "sidecar": true,
+          "args": true
+        }
+      ]
+    }
+  ]
+}

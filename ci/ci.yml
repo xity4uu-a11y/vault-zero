@@ -1,0 +1,63 @@
+name: vault-zero CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  go-test-and-cross-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Vet and test Go core
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          go vet ./...
+          go test -v -count=1 ./...
+
+      - name: Cross-compile static binaries
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          mkdir -p dist
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -X main.Version=1.0.0" -o dist/vault-zero-windows-amd64.exe ./cmd/vault-zero
+          GOOS=linux   GOARCH=amd64 go build -trimpath -ldflags "-s -w -X main.Version=1.0.0" -o dist/vault-zero-linux-amd64 ./cmd/vault-zero
+          GOOS=darwin  GOARCH=arm64 go build -trimpath -ldflags "-s -w -X main.Version=1.0.0" -o dist/vault-zero-darwin-arm64 ./cmd/vault-zero
+          (cd dist && sha256sum vault-zero-windows-amd64.exe vault-zero-linux-amd64 vault-zero-darwin-arm64 > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+  ui-and-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate community CLI plugins
+        run: node scripts/validate-plugins.mjs
+
+      - name: Smoke test create-vault-zero launcher
+        run: |
+          node bin/create-vault-zero.mjs --version
+          node bin/create-vault-zero.mjs --dry-run
+
+      - name: Install, typecheck, and build Vault UI
+        working-directory: ui
+        run: |
+          npm ci || npm install
+          npm run typecheck
+          npm run build
