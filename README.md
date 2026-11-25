@@ -1,35 +1,20 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Vault Zero — Zero-Knowledge Developer Secret Manager" width="100%">
+  <img src="assets/banner.svg" alt="vault-zero secret manager" width="100%">
 </p>
 
-# Stop paying $8/mo per user for basic developer secret management.
+# vault-zero
 
-`vault-zero` is a zero-knowledge, local-first developer secret manager compiled into a single static Go binary (`CGO_ENABLED=0`) with an optional minimalist Tauri v2 + React 19 desktop vault UI.
-
-Secrets live in authenticated `.vz` encrypted containers protected by **Argon2id + AES-256-GCM with full header AAD tamper binding**, decrypt strictly in RAM during `vault-zero run -- <cmd>`, and automatically scrub accidental secret leaks from child stdout/stderr — with **zero `.env` files on disk**, **zero cloud accounts**, and **$0/user/month forever**.
+A single-binary Go secret vault (`Argon2id` + `AES-256-GCM` with header AAD tamper binding) and Tauri v2 desktop app that injects environment variables straight into child processes (`vault-zero run -- npm run dev`) without ever leaving plaintext `.env` files on disk.
 
 <p align="center">
-  <img src="assets/demo-secret-vault.svg" alt="Vault Zero live workflow: Argon2id unlock, zero-disk subprocess injection, real-time stdout redaction" width="100%">
+  <img src="assets/demo-secret-vault.svg" alt="vault-zero unlock, zero-disk env injection, and output redaction" width="100%">
 </p>
 
-<!-- Optional raster fallback slot: assets/demo.gif -->
+## Why build a local `.vz` vault?
 
----
+Plain `.env` files end up in backups, Docker build contexts, and accidental Git commits; hosted secret managers solve that, but introduce seat pricing (`$8–$21/user/mo`) and break local dev whenever an SSO token expires or you work offline. A locally encrypted `.vz` file with in-RAM injection and automatic stdout redaction covers `dev`, `staging`, and `prod` cleanly on any machine.
 
-## Why This Exists
-
-Modern engineering teams pay **$8 to $21 per developer per month** just to avoid committing `.env` files to Git. In return for that recurring seat tax, teams deal with:
-
-- **Cloud sync delays and SSO lockouts** that break `npm run dev` when Wi-Fi drops or a third-party auth token expires.
-- **Plaintext `.env` sprawl** scattered across developer laptops, backup drives, and container build contexts.
-- **Enterprise ceremony** (hosted clusters, unseal shards, token leases, billing tiers) just to manage `dev`, `staging`, and `prod` environment variables.
-- **Accidental log leaks** when a framework or debug statement prints `process.env` straight to stdout or CI logs.
-
-`vault-zero` replaces that entire stack with a verifiable local cryptographic container, zero-disk subprocess environment injection, built-in rotation and entropy auditing, and schema-validated CLI integrations.
-
----
-
-## SaaS Killed
+## Comparison
 
 | Capability | `vault-zero` (v1.0.0) | 1Password CLI | Doppler | Infisical Cloud | HashiCorp Vault Cloud |
 | :--- | :--- | :--- | :--- | :--- | :--- |
